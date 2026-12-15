@@ -1,6 +1,7 @@
 ---
 services:
   db:
+    container_name : db
     image: saitanishq/libraryapp:dbimage
     deploy:
       replicas: 1
@@ -10,6 +11,7 @@ services:
       - mynetwork
 
   auth_service:
+    container_name : auth_service
     image: saitanishq/libraryapp:authimage
     deploy:
       replicas: 1
@@ -22,6 +24,7 @@ services:
     
 
   book_service:
+    container_name : book_service
     image: saitanishq/libraryapp:bookimage
     deploy:
       replicas: 1
@@ -33,6 +36,7 @@ services:
       - db
       
   borrow_service:
+    container_name : borrow_service
     image: saitanishq/libraryapp:borrowimage
     deploy:
       replicas: 1
@@ -44,6 +48,7 @@ services:
       - db
 
   frontend:
+    container_name : frontend
     image: saitanishq/libraryapp:frontend
     deploy:
       replicas: 1
@@ -58,4 +63,4 @@ services:
 
 networks:
   mynetwork:
-    driver: overlay
+    driver: bridge
